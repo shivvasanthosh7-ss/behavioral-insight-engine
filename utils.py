@@ -1,0 +1,8 @@
+import pandas as pd
+
+def load_data(path):
+
+    df = pd.read_csv(path)
+    df.columns = df.columns.str.strip().str.lower()
+    df["date"] = pd.to_datetime(df["date"])
+    return df
